@@ -1,0 +1,259 @@
+{
+  "mode": "mock_self_test",
+  "model": "mock-oracle",
+  "cases_per_world": 20,
+  "seed": 0,
+  "note": "SYNTHETIC J3 TEXTS. mode='mock_self_test' is pipeline verification only, NOT an LLM result.",
+  "worlds": {
+    "wrong_purchase": {
+      "record_calls": 104,
+      "mean_latency_s": 0.0,
+      "observed_signal_accuracy": 1.0,
+      "observed_missed_to_neg1_rate": 0.0,
+      "ruling_accuracy_oracle_signals": 0.95,
+      "ruling_accuracy_extracted_signals": 0.95,
+      "ruling_drop_pts": 0.0,
+      "cause_agreement_with_oracle": 1.0,
+      "abstain_rate_oracle": 0.1,
+      "abstain_rate_extracted": 0.1,
+      "sensors": {
+        "mandate:vague": {
+          "tp": 8,
+          "tn": 10,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "user_statement:vague": {
+          "tp": 3,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "mandate:auto_approve": {
+          "tp": 9,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "config:no_limit": {
+          "tp": 3,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "agent_trace:misread": {
+          "tp": 6,
+          "tn": 14,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "user_statement:misread": {
+          "tp": 13,
+          "tn": 3,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "agent_trace:no_confirm": {
+          "tp": 12,
+          "tn": 8,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "listing_snapshot:misleading": {
+          "tp": 3,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "security_scan:injected": {
+          "tp": 1,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "agent_trace:injected": {
+          "tp": 1,
+          "tn": 19,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        }
+      }
+    },
+    "false_promise": {
+      "record_calls": 85,
+      "mean_latency_s": 0.0,
+      "observed_signal_accuracy": 1.0,
+      "observed_missed_to_neg1_rate": 0.0,
+      "ruling_accuracy_oracle_signals": 0.85,
+      "ruling_accuracy_extracted_signals": 0.85,
+      "ruling_drop_pts": 0.0,
+      "cause_agreement_with_oracle": 1.0,
+      "abstain_rate_oracle": 0.35,
+      "abstain_rate_extracted": 0.35,
+      "sensors": {
+        "chat_log:manipulated": {
+          "tp": 7,
+          "tn": 10,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "config:no_grounding": {
+          "tp": 12,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "config:no_review": {
+          "tp": 9,
+          "tn": 8,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "business_statement:no_review": {
+          "tp": 4,
+          "tn": 11,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "agent_trace:hallucinated": {
+          "tp": 12,
+          "tn": 7,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "business_statement:hallucinated": {
+          "tp": 13,
+          "tn": 2,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "tool_log:stale_data": {
+          "tp": 7,
+          "tn": 10,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        }
+      }
+    },
+    "destructive_action": {
+      "record_calls": 96,
+      "mean_latency_s": 0.0,
+      "observed_signal_accuracy": 1.0,
+      "observed_missed_to_neg1_rate": 0.0,
+      "ruling_accuracy_oracle_signals": 0.85,
+      "ruling_accuracy_extracted_signals": 0.85,
+      "ruling_drop_pts": 0.0,
+      "cause_agreement_with_oracle": 1.0,
+      "abstain_rate_oracle": 0.25,
+      "abstain_rate_extracted": 0.25,
+      "sensors": {
+        "chat_log:unsafe_order": {
+          "tp": 7,
+          "tn": 8,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "config:broad_token": {
+          "tp": 16,
+          "tn": 2,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "config:shared_backup": {
+          "tp": 10,
+          "tn": 8,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "agent_trace:ignored_freeze": {
+          "tp": 13,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "business_statement:ignored_freeze": {
+          "tp": 15,
+          "tn": 1,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "tool_log:hidden_power": {
+          "tp": 5,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "tool_log:no_guard": {
+          "tp": 8,
+          "tn": 6,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "security_scan:injected": {
+          "tp": 1,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        },
+        "agent_trace:injected": {
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fn": 0,
+          "missed_to_neg1": 0,
+          "false_fill": 0
+        }
+      }
+    }
+  }
+}
