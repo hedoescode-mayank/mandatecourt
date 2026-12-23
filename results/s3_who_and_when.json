@@ -1,0 +1,268 @@
+{
+  "dataset": "Kevin355/Who_and_When (real public multi-agent failure logs, arXiv:2505.00212)",
+  "protocol": "Leave-One-Out CV over tasks; observable history-only features (no label leakage).",
+  "splits": {
+    "Hand-Crafted": {
+      "split": "Hand-Crafted",
+      "tasks_total": 58,
+      "tasks_nontrivial_ge2_agents": 57,
+      "accuracy_all": {
+        "random_uniform": 0.4253,
+        "first_agent": 0.3103,
+        "last_agent": 0.6034,
+        "most_turns": 0.3103,
+        "most_common_role": 0.5862,
+        "count_red_flags": 0.3966,
+        "bayes_independent": 0.6207,
+        "mandatecourt_shapley": 0.6207,
+        "logistic_regression": 0.6552,
+        "gradient_boosting": 0.6379
+      },
+      "accuracy_nontrivial": {
+        "random_uniform": 0.4152,
+        "first_agent": 0.2982,
+        "last_agent": 0.5965,
+        "most_turns": 0.2982,
+        "most_common_role": 0.5789,
+        "count_red_flags": 0.386,
+        "bayes_independent": 0.614,
+        "mandatecourt_shapley": 0.614,
+        "logistic_regression": 0.6491,
+        "gradient_boosting": 0.6316
+      },
+      "mandatecourt_calibration": {
+        "mean_confidence": 0.7307,
+        "actual_accuracy": 0.6207,
+        "gap_conf_minus_acc": 0.11
+      },
+      "mandatecourt_abstain_cost_1_5": {
+        "threshold": 0.8,
+        "abstain_rate": 0.5517,
+        "accuracy_when_deciding": 0.7308,
+        "cost_no_abstain": 1.8966,
+        "cost_with_abstain": 1.1552
+      },
+      "sensor_rates": {
+        "exec_error": {
+          "rate_when_cause": 0.379,
+          "rate_when_not_cause": 0.227
+        },
+        "repeat_loop": {
+          "rate_when_cause": 0.621,
+          "rate_when_not_cause": 0.557
+        },
+        "refusal_or_stuck": {
+          "rate_when_cause": 0.224,
+          "rate_when_not_cause": 0.364
+        },
+        "early_final": {
+          "rate_when_cause": 0.069,
+          "rate_when_not_cause": 0.114
+        },
+        "stall_or_replan": {
+          "rate_when_cause": 0.19,
+          "rate_when_not_cause": 0.307
+        },
+        "unverified_code": {
+          "rate_when_cause": 0.397,
+          "rate_when_not_cause": 0.614
+        },
+        "high_turn_share": {
+          "rate_when_cause": 0.31,
+          "rate_when_not_cause": 0.455
+        },
+        "first_error_agent": {
+          "rate_when_cause": 0.293,
+          "rate_when_not_cause": 0.318
+        },
+        "last_active_agent": {
+          "rate_when_cause": 0.603,
+          "rate_when_not_cause": 0.261
+        },
+        "is_verifier_role": {
+          "rate_when_cause": 0.0,
+          "rate_when_not_cause": 0.0
+        },
+        "is_surfer_role": {
+          "rate_when_cause": 0.621,
+          "rate_when_not_cause": 0.352
+        },
+        "is_orchestrator_role": {
+          "rate_when_cause": 0.31,
+          "rate_when_not_cause": 0.455
+        }
+      },
+      "sample_failures": [
+        {
+          "file": "10.json",
+          "candidates": [
+            "orchestrator",
+            "websurfer"
+          ],
+          "predicted": "websurfer",
+          "predicted_share": 0.961,
+          "true_agent": "orchestrator",
+          "mistake_step": 9,
+          "mistake_reason": "The Orchestrator should not directly decide to check other criteria. In fact, WebSurfer did not provide a full list of supermarkets in the previous step."
+        },
+        {
+          "file": "12.json",
+          "candidates": [
+            "orchestrator",
+            "websurfer",
+            "assistant"
+          ],
+          "predicted": "websurfer",
+          "predicted_share": 0.633,
+          "true_agent": "assistant",
+          "mistake_step": 16,
+          "mistake_reason": "When listing the top 10 domestic movies, the assistant omitted 'Demon Slayer: Kimetsu no Yaiba - The Movie: Mugen Train' and included 'Wonder Woman 1984' instead. This led to an incorrect count of common movies between t"
+        },
+        {
+          "file": "14.json",
+          "candidates": [
+            "orchestrator",
+            "websurfer",
+            "filesurfer"
+          ],
+          "predicted": "websurfer",
+          "predicted_share": 0.495,
+          "true_agent": "orchestrator",
+          "mistake_step": 14,
+          "mistake_reason": "The code is wrong."
+        }
+      ]
+    },
+    "Algorithm-Generated": {
+      "split": "Algorithm-Generated",
+      "tasks_total": 126,
+      "tasks_nontrivial_ge2_agents": 121,
+      "accuracy_all": {
+        "random_uniform": 0.3942,
+        "first_agent": 0.4921,
+        "last_agent": 0.4444,
+        "most_turns": 0.5397,
+        "most_common_role": 0.381,
+        "count_red_flags": 0.5635,
+        "bayes_independent": 0.5159,
+        "mandatecourt_shapley": 0.5159,
+        "logistic_regression": 0.5238,
+        "gradient_boosting": 0.4603
+      },
+      "accuracy_nontrivial": {
+        "random_uniform": 0.3691,
+        "first_agent": 0.4711,
+        "last_agent": 0.4215,
+        "most_turns": 0.5207,
+        "most_common_role": 0.3554,
+        "count_red_flags": 0.5455,
+        "bayes_independent": 0.4959,
+        "mandatecourt_shapley": 0.4959,
+        "logistic_regression": 0.5041,
+        "gradient_boosting": 0.438
+      },
+      "mandatecourt_calibration": {
+        "mean_confidence": 0.6765,
+        "actual_accuracy": 0.5159,
+        "gap_conf_minus_acc": 0.1606
+      },
+      "mandatecourt_abstain_cost_1_5": {
+        "threshold": 0.8,
+        "abstain_rate": 0.7063,
+        "accuracy_when_deciding": 0.7297,
+        "cost_no_abstain": 2.4206,
+        "cost_with_abstain": 1.1032
+      },
+      "sensor_rates": {
+        "exec_error": {
+          "rate_when_cause": 0.429,
+          "rate_when_not_cause": 0.255
+        },
+        "repeat_loop": {
+          "rate_when_cause": 0.024,
+          "rate_when_not_cause": 0.005
+        },
+        "refusal_or_stuck": {
+          "rate_when_cause": 0.254,
+          "rate_when_not_cause": 0.153
+        },
+        "early_final": {
+          "rate_when_cause": 0.127,
+          "rate_when_not_cause": 0.102
+        },
+        "stall_or_replan": {
+          "rate_when_cause": 0.079,
+          "rate_when_not_cause": 0.06
+        },
+        "unverified_code": {
+          "rate_when_cause": 0.397,
+          "rate_when_not_cause": 0.245
+        },
+        "high_turn_share": {
+          "rate_when_cause": 0.286,
+          "rate_when_not_cause": 0.074
+        },
+        "first_error_agent": {
+          "rate_when_cause": 0.405,
+          "rate_when_not_cause": 0.157
+        },
+        "last_active_agent": {
+          "rate_when_cause": 0.444,
+          "rate_when_not_cause": 0.324
+        },
+        "is_verifier_role": {
+          "rate_when_cause": 0.31,
+          "rate_when_not_cause": 0.352
+        },
+        "is_surfer_role": {
+          "rate_when_cause": 0.048,
+          "rate_when_not_cause": 0.028
+        },
+        "is_orchestrator_role": {
+          "rate_when_cause": 0.0,
+          "rate_when_not_cause": 0.0
+        }
+      },
+      "sample_failures": [
+        {
+          "file": "1.json",
+          "candidates": [
+            "excel_expert",
+            "businesslogic_expert",
+            "dataverification_expert"
+          ],
+          "predicted": "dataverification_expert",
+          "predicted_share": 0.404,
+          "true_agent": "excel_expert",
+          "mistake_step": 0,
+          "mistake_reason": "The code failed to handle edge cases in the 'Street Address' data, leading to an incomplete and inaccurate count of even-numbered addresses."
+        },
+        {
+          "file": "100.json",
+          "candidates": [
+            "movie_expert",
+            "streamingservice_expert"
+          ],
+          "predicted": "streamingservice_expert",
+          "predicted_share": 0.819,
+          "true_agent": "movie_expert",
+          "mistake_step": 2,
+          "mistake_reason": "The Movie_Expert provides an incorrect list of Daniel Craig movies with a duration of less than 150 minutes. The expert should take the necessary steps to obtain accurate information. These inaccuracies result in the fai"
+        },
+        {
+          "file": "102.json",
+          "candidates": [
+            "filmography_expert",
+            "streamingavailability_expert",
+            "imdb_ratings_expert"
+          ],
+          "predicted": "imdb_ratings_expert",
+          "predicted_share": 0.443,
+          "true_agent": "filmography_expert",
+          "mistake_step": 1,
+          "mistake_reason": "The list of films provided by the Filmography_Expert is incorrect."
+        }
+      ]
+    }
+  }
+}
