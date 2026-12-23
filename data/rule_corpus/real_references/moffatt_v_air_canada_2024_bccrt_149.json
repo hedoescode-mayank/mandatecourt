@@ -1,0 +1,19 @@
+{
+  "doc_id": "REAL-AIRCANADA-2024",
+  "provenance": "REAL_PUBLIC_REFERENCE_SUMMARY",
+  "source_title": "Moffatt v. Air Canada, 2024 BCCRT 149",
+  "source_url": "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html",
+  "decided_date": "2024-02-14",
+  "tribunal": "Civil Resolution Tribunal of British Columbia",
+  "note": "Factual summary compiled from public case reports; not verbatim reproduction of tribunal text and not legal advice.",
+  "nodes": [
+    {
+      "id": "REF-AC-149",
+      "kind": "real_case",
+      "rulebook": "business_answers",
+      "title": "Moffatt v. Air Canada (2024 BCCRT 149) — Chatbot Misrepresentation Holding",
+      "text": "A website chatbot told customer Jake Moffatt he could book regular-price flights and retroactively apply for a bereavement fare refund within 90 days after travel. Air Canada's written policy barred retroactive applications after travel and denied the refund. The tribunal rejected Air Canada's defense that the chatbot was a separate legal entity and held the airline liable for negligent misrepresentation on its own website, awarding CAD 812.02 total (CAD 650.88 damages, CAD 36.14 pre-judgment interest, CAD 125.00 filing fees).",
+      "edges": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "doc_id": "REAL-CARD-GAPS-2026",
+  "provenance": "REAL_PUBLIC_REFERENCE_SUMMARY",
+  "source_title": "Public Payment Network Documentation Gap Note (Visa & American Express)",
+  "source_urls": [
+    "https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+    "https://developer.americanexpress.com"
+  ],
+  "note": "Summary of public documentation status observed during research. Formal standalone AI-agent chargeback reason codes were not finalized in public core rules at the time of writing. Not legal advice.",
+  "nodes": [
+    {
+      "id": "REF-VISA-CNP",
+      "kind": "real_guidance",
+      "rulebook": "cardholder_rule",
+      "title": "Visa Public Core Rules — No Standalone AI-Agent Chargeback Code",
+      "text": "Visa's Intelligent Commerce program supports agent-assisted payments, but public Visa core rules rely on existing card-not-present fraud and consumer dispute categories (Categories 10 and 13) rather than a dedicated AI-agent reason code. Cardholders remain broadly responsible for transactions initiated by authorized agents, and tokenized credentials alone do not shift liability without verifiable cryptographic intent evidence.",
+      "edges": []
+    },
+    {
+      "id": "REF-AMEX-ACE",
+      "kind": "real_guidance",
+      "rulebook": "intent_cover",
+      "title": "American Express Agentic Commerce — Controlled Ecosystem Protections",
+      "text": "American Express publishes Agentic Commerce Experiences developer documentation and has explored targeted protections for erroneous purchases made by registered, verified agents inside controlled programs. Outside those programs, ordinary merchant regulations and dispute processes continue to govern disputed charges.",
+      "edges": []
+    }
+  ]
+}

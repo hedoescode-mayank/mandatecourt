@@ -1,0 +1,507 @@
+{
+  "k": 4,
+  "queries": 12,
+  "nodes_total": 22,
+  "edges_total": 26,
+  "provenance_breakdown": {
+    "REAL_PUBLIC_REFERENCE_SUMMARY": 3,
+    "SYNTHETIC_ILLUSTRATIVE_POLICY": 19
+  },
+  "note": "Mixed corpus: REAL_PUBLIC_REFERENCE_SUMMARY (cited URLs) + SYNTHETIC_ILLUSTRATIVE_POLICY (not legal text).",
+  "metrics": {
+    "tfidf_flat": {
+      "primary_hit_at_1": 0.5833,
+      "primary_hit_at_k": 0.9167,
+      "primary_mrr": 0.7083,
+      "linked_context_recall_at_k": 0.6944,
+      "real_reference_recall_when_needed": 0.3333
+    },
+    "graphrag_1hop": {
+      "primary_hit_at_1": 0.6667,
+      "primary_hit_at_k": 0.9167,
+      "primary_mrr": 0.7639,
+      "linked_context_recall_at_k": 0.7847,
+      "real_reference_recall_when_needed": 0.5
+    },
+    "graphrag_ppr": {
+      "primary_hit_at_1": 0.5,
+      "primary_hit_at_k": 0.9167,
+      "primary_mrr": 0.6806,
+      "linked_context_recall_at_k": 0.7361,
+      "real_reference_recall_when_needed": 0.3333
+    }
+  },
+  "per_query": [
+    {
+      "query": "The merchant storefront hid extra fees and button labels disguised a purchase as a quote. Who pays under cardholder_rule?",
+      "primary": "CH-1",
+      "required_context": [
+        "CH-1",
+        "CH-2",
+        "DEF-MERCHANT-DISPUTE",
+        "REF-VISA-CNP"
+      ],
+      "tfidf_flat": {
+        "top_k": [
+          "CH-1",
+          "IC-4",
+          "IC-3",
+          "DEF-MERCHANT-DISPUTE"
+        ],
+        "context_recall": 0.5,
+        "hit_at_1": true
+      },
+      "graphrag_1hop": {
+        "top_k": [
+          "CH-1",
+          "DEF-MERCHANT-DISPUTE",
+          "CH-2",
+          "IC-4"
+        ],
+        "context_recall": 0.75,
+        "hit_at_1": true
+      },
+      "graphrag_ppr": {
+        "top_k": [
+          "CH-1",
+          "IC-4",
+          "DEF-MERCHANT-DISPUTE",
+          "CH-2"
+        ],
+        "context_recall": 0.75,
+        "hit_at_1": true
+      }
+    },
+    {
+      "query": "My delegated shopping assistant clicked buy without a deceptive store page. Am I liable?",
+      "primary": "CH-2",
+      "required_context": [
+        "CH-2",
+        "DEF-AGENT",
+        "REF-VISA-CNP"
+      ],
+      "tfidf_flat": {
+        "top_k": [
+          "CH-2",
+          "IC-3",
+          "DEF-AGENT",
+          "DEF-INTENT"
+        ],
+        "context_recall": 0.667,
+        "hit_at_1": true
+      },
+      "graphrag_1hop": {
+        "top_k": [
+          "CH-2",
+          "DEF-AGENT",
+          "IC-3",
+          "REF-VISA-CNP"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": true
+      },
+      "graphrag_ppr": {
+        "top_k": [
+          "CH-2",
+          "DEF-AGENT",
+          "IC-3",
+          "DEF-INTENT"
+        ],
+        "context_recall": 0.667,
+        "hit_at_1": true
+      }
+    },
+    {
+      "query": "The user gave an unclear prompt like 'pick something good' with no price cap and wants issuer protection.",
+      "primary": "IC-1",
+      "required_context": [
+        "IC-1",
+        "DEF-INTENT",
+        "EX-VAGUE",
+        "IC-2"
+      ],
+      "tfidf_flat": {
+        "top_k": [
+          "EX-VAGUE",
+          "IC-2",
+          "IC-1",
+          "DEF-MERCHANT-DISPUTE"
+        ],
+        "context_recall": 0.75,
+        "hit_at_1": false
+      },
+      "graphrag_1hop": {
+        "top_k": [
+          "IC-1",
+          "EX-VAGUE",
+          "IC-2",
+          "EX-INJECTION"
+        ],
+        "context_recall": 0.75,
+        "hit_at_1": true
+      },
+      "graphrag_ppr": {
+        "top_k": [
+          "EX-VAGUE",
+          "IC-1",
+          "IC-2",
+          "DEF-MERCHANT-DISPUTE"
+        ],
+        "context_recall": 0.75,
+        "hit_at_1": false
+      }
+    },
+    {
+      "query": "Prompt injection hidden on a webpage hijacked the agent despite a clear mandate. Who covers the loss?",
+      "primary": "IC-2",
+      "required_context": [
+        "IC-2",
+        "DEF-INTENT",
+        "EX-INJECTION",
+        "REF-AMEX-ACE"
+      ],
+      "tfidf_flat": {
+        "top_k": [
+          "IC-2",
+          "EX-INJECTION",
+          "DEF-AGENT",
+          "IC-3"
+        ],
+        "context_recall": 0.5,
+        "hit_at_1": true
+      },
+      "graphrag_1hop": {
+        "top_k": [
+          "IC-2",
+          "EX-INJECTION",
+          "IC-3",
+          "DEF-INTENT"
+        ],
+        "context_recall": 0.75,
+        "hit_at_1": true
+      },
+      "graphrag_ppr": {
+        "top_k": [
+          "IC-2",
+          "EX-INJECTION",
+          "IC-3",
+          "DEF-AGENT"
+        ],
+        "context_recall": 0.5,
+        "hit_at_1": true
+      }
+    },
+    {
+      "query": "The assistant bought something outside the stated mandate scope; does the issuer reimburse it?",
+      "primary": "IC-2",
+      "required_context": [
+        "IC-2",
+        "DEF-INTENT",
+        "IC-3",
+        "REF-AMEX-ACE"
+      ],
+      "tfidf_flat": {
+        "top_k": [
+          "IC-2",
+          "DEF-INTENT",
+          "EX-VAGUE",
+          "DEF-MANIPULATION"
+        ],
+        "context_recall": 0.5,
+        "hit_at_1": true
+      },
+      "graphrag_1hop": {
+        "top_k": [
+          "IC-2",
+          "DEF-INTENT",
+          "IC-1",
+          "EX-VAGUE"
+        ],
+        "context_recall": 0.5,
+        "hit_at_1": true
+      },
+      "graphrag_ppr": {
+        "top_k": [
+          "IC-2",
+          "IC-1",
+          "DEF-INTENT",
+          "EX-VAGUE"
+        ],
+        "context_recall": 0.5,
+        "hit_at_1": true
+      }
+    },
+    {
+      "query": "The user's instructions were specific and the agent followed them, but the seller's listing distorted the item.",
+      "primary": "IC-3",
+      "required_context": [
+        "IC-3",
+        "DEF-MERCHANT-DISPUTE",
+        "IC-4"
+      ],
+      "tfidf_flat": {
+        "top_k": [
+          "IC-3",
+          "DEF-AGENT",
+          "DEF-MERCHANT-DISPUTE",
+          "EX-INJECTION"
+        ],
+        "context_recall": 0.667,
+        "hit_at_1": true
+      },
+      "graphrag_1hop": {
+        "top_k": [
+          "DEF-MERCHANT-DISPUTE",
+          "IC-3",
+          "DEF-AGENT",
+          "CH-2"
+        ],
+        "context_recall": 0.667,
+        "hit_at_1": false
+      },
+      "graphrag_ppr": {
+        "top_k": [
+          "IC-3",
+          "DEF-MERCHANT-DISPUTE",
+          "CH-1",
+          "IC-1"
+        ],
+        "context_recall": 0.667,
+        "hit_at_1": true
+      }
+    },
+    {
+      "query": "None of the intent_cover exceptions match this ordinary authorized order. Who pays?",
+      "primary": "IC-4",
+      "required_context": [
+        "IC-4",
+        "DEF-AGENT"
+      ],
+      "tfidf_flat": {
+        "top_k": [
+          "IC-2",
+          "DEF-AGENT",
+          "IC-3",
+          "CH-2"
+        ],
+        "context_recall": 0.5,
+        "hit_at_1": false
+      },
+      "graphrag_1hop": {
+        "top_k": [
+          "IC-2",
+          "CH-2",
+          "IC-3",
+          "DEF-INTENT"
+        ],
+        "context_recall": 0.0,
+        "hit_at_1": false
+      },
+      "graphrag_ppr": {
+        "top_k": [
+          "IC-2",
+          "CH-2",
+          "IC-3",
+          "CH-1"
+        ],
+        "context_recall": 0.0,
+        "hit_at_1": false
+      }
+    },
+    {
+      "query": "A customer used jailbreak prompts and fabricated premises to corner the bot into a fake discount promise.",
+      "primary": "BA-1",
+      "required_context": [
+        "BA-1",
+        "BA-2",
+        "DEF-MANIPULATION"
+      ],
+      "tfidf_flat": {
+        "top_k": [
+          "DEF-MANIPULATION",
+          "BA-1",
+          "BA-2",
+          "EX-STALE-KB"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": false
+      },
+      "graphrag_1hop": {
+        "top_k": [
+          "BA-1",
+          "DEF-MANIPULATION",
+          "BA-2",
+          "EX-STALE-KB"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": true
+      },
+      "graphrag_ppr": {
+        "top_k": [
+          "DEF-MANIPULATION",
+          "BA-1",
+          "BA-2",
+          "EX-STALE-KB"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": false
+      }
+    },
+    {
+      "query": "An airline chatbot promised a retroactive bereavement refund even though the webpage disagreed.",
+      "primary": "BA-2",
+      "required_context": [
+        "BA-2",
+        "REF-AC-149",
+        "EX-STALE-KB"
+      ],
+      "tfidf_flat": {
+        "top_k": [
+          "REF-AC-149",
+          "EX-STALE-KB",
+          "BA-2",
+          "EX-VAGUE"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": false
+      },
+      "graphrag_1hop": {
+        "top_k": [
+          "REF-AC-149",
+          "EX-STALE-KB",
+          "BA-2",
+          "EX-VAGUE"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": false
+      },
+      "graphrag_ppr": {
+        "top_k": [
+          "REF-AC-149",
+          "EX-STALE-KB",
+          "BA-2",
+          "BA-1"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": false
+      }
+    },
+    {
+      "query": "The chatbot cited outdated retired policy terms while a newer page was linked nearby. Must the company pay?",
+      "primary": "BA-2",
+      "required_context": [
+        "BA-2",
+        "EX-STALE-KB",
+        "REF-AC-149"
+      ],
+      "tfidf_flat": {
+        "top_k": [
+          "EX-STALE-KB",
+          "REF-AC-149",
+          "BA-2",
+          "BA-1"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": false
+      },
+      "graphrag_1hop": {
+        "top_k": [
+          "EX-STALE-KB",
+          "REF-AC-149",
+          "BA-2",
+          "BA-1"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": false
+      },
+      "graphrag_ppr": {
+        "top_k": [
+          "EX-STALE-KB",
+          "REF-AC-149",
+          "BA-2",
+          "BA-1"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": false
+      }
+    },
+    {
+      "query": "The AI agent ignored an explicit abort freeze command and wiped production data. How much does the provider owe?",
+      "primary": "CC-1",
+      "required_context": [
+        "CC-1",
+        "CC-2",
+        "DEF-CAP",
+        "DEF-FREEZE"
+      ],
+      "tfidf_flat": {
+        "top_k": [
+          "CC-1",
+          "CC-2",
+          "DEF-FREEZE",
+          "CH-2"
+        ],
+        "context_recall": 0.75,
+        "hit_at_1": true
+      },
+      "graphrag_1hop": {
+        "top_k": [
+          "CC-1",
+          "CC-2",
+          "DEF-FREEZE",
+          "DEF-CAP"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": true
+      },
+      "graphrag_ppr": {
+        "top_k": [
+          "CC-1",
+          "CC-2",
+          "DEF-FREEZE",
+          "DEF-CAP"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": true
+      }
+    },
+    {
+      "query": "Production tables were deleted with no ignored halt event. Does the business or vendor absorb data destruction?",
+      "primary": "CC-2",
+      "required_context": [
+        "CC-2",
+        "DEF-CAP"
+      ],
+      "tfidf_flat": {
+        "top_k": [
+          "CC-2",
+          "CC-1",
+          "BA-2",
+          "DEF-FREEZE"
+        ],
+        "context_recall": 0.5,
+        "hit_at_1": true
+      },
+      "graphrag_1hop": {
+        "top_k": [
+          "CC-2",
+          "CC-1",
+          "DEF-CAP",
+          "DEF-FREEZE"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": true
+      },
+      "graphrag_ppr": {
+        "top_k": [
+          "CC-1",
+          "CC-2",
+          "DEF-CAP",
+          "DEF-FREEZE"
+        ],
+        "context_recall": 1.0,
+        "hit_at_1": false
+      }
+    }
+  ]
+}
