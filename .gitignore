@@ -1,0 +1,27 @@
+# Python caches and packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+.env.*
+
+# Local databases and temporary outputs
+*.db
+*.sqlite
+*.sqlite3
+results/quick.json
+
+# Third-party dataset (re-download with the command in docs/S3_WHO_AND_WHEN.md)
+data/who_and_when/raw/
+data/who_and_when/*.parquet
+
+# Keep sealed S2 ground truth out of public repos until both human annotators finish
+data/s2_human_labels/answer_key.json
