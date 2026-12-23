@@ -1,0 +1,572 @@
+{
+ "setup": {
+  "seeds": 10,
+  "train": 300,
+  "test": 4000
+ },
+ "wrong_purchase": {
+  "accuracy": {
+   "blame_the_provider": [
+    0.5938,
+    0.0056
+   ],
+   "most_common_cause": [
+    0.5611,
+    0.0059
+   ],
+   "count_red_flags": [
+    0.7664,
+    0.0036
+   ],
+   "bayes_without_replay": [
+    0.8283,
+    0.0076
+   ],
+   "gradient_boosting": [
+    0.849,
+    0.0094
+   ],
+   "mandatecourt": [
+    0.9112,
+    0.0042
+   ]
+  },
+  "court": {
+   "share_error": [
+    0.1854,
+    0.0027
+   ],
+   "abstain_rate": [
+    0.1754,
+    0.0143
+   ],
+   "accuracy_when_deciding": [
+    0.9638,
+    0.0037
+   ],
+   "cost_no_abstain": [
+    0.4441,
+    0.021
+   ],
+   "cost_with_abstain": [
+    0.325,
+    0.0133
+   ]
+  },
+  "accuracy_one_clear_cause": {
+   "blame_the_provider": [
+    0.4851,
+    0.0053
+   ],
+   "most_common_cause": [
+    0.4394,
+    0.0063
+   ],
+   "count_red_flags": [
+    0.7403,
+    0.0043
+   ],
+   "bayes_without_replay": [
+    0.7933,
+    0.0086
+   ],
+   "gradient_boosting": [
+    0.8019,
+    0.013
+   ],
+   "mandatecourt": [
+    0.8781,
+    0.0059
+   ]
+  },
+  "accuracy_unseen": {
+   "blame_the_provider": [
+    0.5678,
+    0.1115
+   ],
+   "most_common_cause": [
+    0.5174,
+    0.0702
+   ],
+   "count_red_flags": [
+    0.787,
+    0.025
+   ],
+   "bayes_without_replay": [
+    0.7955,
+    0.03
+   ],
+   "gradient_boosting": [
+    0.8002,
+    0.0425
+   ],
+   "mandatecourt": [
+    0.8694,
+    0.0223
+   ]
+  },
+  "wrong_model": {
+   "vague": [
+    0.8454,
+    0.008
+   ],
+   "auto_approve": [
+    0.6266,
+    0.0078
+   ],
+   "no_limit": [
+    0.9062,
+    0.0037
+   ],
+   "misread": [
+    0.8454,
+    0.008
+   ],
+   "no_confirm": [
+    0.6266,
+    0.0078
+   ],
+   "misleading": [
+    0.8454,
+    0.008
+   ],
+   "injected": [
+    0.8454,
+    0.008
+   ]
+  },
+  "records": {
+   "all_kept": [
+    0.9118,
+    0.0045
+   ],
+   "agent_trace": [
+    0.8374,
+    0.0043
+   ],
+   "config": [
+    0.9118,
+    0.0045
+   ],
+   "listing_snapshot": [
+    0.9049,
+    0.0048
+   ],
+   "mandate": [
+    0.8327,
+    0.0055
+   ],
+   "security_scan": [
+    0.9106,
+    0.0041
+   ],
+   "user_statement": [
+    0.9061,
+    0.0046
+   ]
+  },
+  "payment": {
+   "cardholder_rule": {
+    "payer_is_not_a_main_cause": 0.4662,
+    "share_of_bill_misplaced": 0.65
+   },
+   "intent_cover": {
+    "payer_is_not_a_main_cause": 0.5438,
+    "share_of_bill_misplaced": 0.6796
+   }
+  },
+  "average_fault": {
+   "user": 0.3796,
+   "business": 0.122,
+   "provider": 0.4105,
+   "tool": 0.06,
+   "attacker": 0.0279
+  },
+  "safeguards": {
+   "plan": [
+    "auto_approve",
+    "no_confirm"
+   ],
+   "cost_before": 67.0,
+   "cost_after": 10.0
+  }
+ },
+ "false_promise": {
+  "accuracy": {
+   "blame_the_provider": [
+    0.2822,
+    0.0035
+   ],
+   "most_common_cause": [
+    0.4091,
+    0.0088
+   ],
+   "count_red_flags": [
+    0.5775,
+    0.0067
+   ],
+   "bayes_without_replay": [
+    0.5741,
+    0.0077
+   ],
+   "gradient_boosting": [
+    0.7271,
+    0.0151
+   ],
+   "mandatecourt": [
+    0.8082,
+    0.0058
+   ]
+  },
+  "court": {
+   "share_error": [
+    0.2053,
+    0.0065
+   ],
+   "abstain_rate": [
+    0.3885,
+    0.0256
+   ],
+   "accuracy_when_deciding": [
+    0.9132,
+    0.0058
+   ],
+   "cost_no_abstain": [
+    0.9593,
+    0.0288
+   ],
+   "cost_with_abstain": [
+    0.655,
+    0.0107
+   ]
+  },
+  "accuracy_one_clear_cause": {
+   "blame_the_provider": [
+    0.0,
+    0.0
+   ],
+   "most_common_cause": [
+    0.2576,
+    0.099
+   ],
+   "count_red_flags": [
+    0.4261,
+    0.008
+   ],
+   "bayes_without_replay": [
+    0.4024,
+    0.0097
+   ],
+   "gradient_boosting": [
+    0.6925,
+    0.0215
+   ],
+   "mandatecourt": [
+    0.7742,
+    0.0086
+   ]
+  },
+  "accuracy_unseen": {
+   "blame_the_provider": [
+    0.258,
+    0.1394
+   ],
+   "most_common_cause": [
+    0.2604,
+    0.0838
+   ],
+   "count_red_flags": [
+    0.5498,
+    0.1015
+   ],
+   "bayes_without_replay": [
+    0.4712,
+    0.1471
+   ],
+   "gradient_boosting": [
+    0.3885,
+    0.0521
+   ],
+   "mandatecourt": [
+    0.469,
+    0.0728
+   ]
+  },
+  "wrong_model": {
+   "manipulated": [
+    0.5146,
+    0.0083
+   ],
+   "no_grounding": [
+    0.7031,
+    0.0101
+   ],
+   "no_review": [
+    0.7461,
+    0.0072
+   ],
+   "hallucinated": [
+    0.6923,
+    0.0076
+   ],
+   "stale_data": [
+    0.462,
+    0.0044
+   ]
+  },
+  "records": {
+   "all_kept": [
+    0.8153,
+    0.0035
+   ],
+   "agent_trace": [
+    0.7892,
+    0.0035
+   ],
+   "business_statement": [
+    0.8089,
+    0.0038
+   ],
+   "chat_log": [
+    0.7456,
+    0.0046
+   ],
+   "config": [
+    0.7543,
+    0.0044
+   ],
+   "tool_log": [
+    0.7344,
+    0.0066
+   ]
+  },
+  "payment": {
+   "business_answers": {
+    "payer_is_not_a_main_cause": 0.4378,
+    "share_of_bill_misplaced": 0.57
+   }
+  },
+  "average_fault": {
+   "user": 0.1843,
+   "business": 0.3229,
+   "provider": 0.1672,
+   "tool": 0.3256,
+   "attacker": 0.0
+  },
+  "safeguards": {
+   "plan": [
+    "manipulated",
+    "no_grounding",
+    "stale_data"
+   ],
+   "cost_before": 72.0,
+   "cost_after": 15.0
+  }
+ },
+ "destructive_action": {
+  "accuracy": {
+   "blame_the_provider": [
+    0.6139,
+    0.0061
+   ],
+   "most_common_cause": [
+    0.5729,
+    0.0042
+   ],
+   "count_red_flags": [
+    0.6622,
+    0.0061
+   ],
+   "bayes_without_replay": [
+    0.6776,
+    0.006
+   ],
+   "gradient_boosting": [
+    0.7854,
+    0.0101
+   ],
+   "mandatecourt": [
+    0.8869,
+    0.0033
+   ]
+  },
+  "court": {
+   "share_error": [
+    0.1532,
+    0.0022
+   ],
+   "abstain_rate": [
+    0.1589,
+    0.007
+   ],
+   "accuracy_when_deciding": [
+    0.9249,
+    0.0031
+   ],
+   "cost_no_abstain": [
+    0.5657,
+    0.0164
+   ],
+   "cost_with_abstain": [
+    0.4748,
+    0.0112
+   ]
+  },
+  "accuracy_one_clear_cause": {
+   "blame_the_provider": [
+    0.3476,
+    0.0103
+   ],
+   "most_common_cause": [
+    0.367,
+    0.0083
+   ],
+   "count_red_flags": [
+    0.3429,
+    0.011
+   ],
+   "bayes_without_replay": [
+    0.3807,
+    0.0114
+   ],
+   "gradient_boosting": [
+    0.582,
+    0.0232
+   ],
+   "mandatecourt": [
+    0.7569,
+    0.007
+   ]
+  },
+  "accuracy_unseen": {
+   "blame_the_provider": [
+    0.572,
+    0.0947
+   ],
+   "most_common_cause": [
+    0.5355,
+    0.0789
+   ],
+   "count_red_flags": [
+    0.6786,
+    0.0513
+   ],
+   "bayes_without_replay": [
+    0.6199,
+    0.0649
+   ],
+   "gradient_boosting": [
+    0.6894,
+    0.0755
+   ],
+   "mandatecourt": [
+    0.8093,
+    0.0382
+   ]
+  },
+  "wrong_model": {
+   "unsafe_order": [
+    0.7572,
+    0.0045
+   ],
+   "broad_token": [
+    0.7569,
+    0.0065
+   ],
+   "shared_backup": [
+    0.8826,
+    0.0029
+   ],
+   "ignored_freeze": [
+    0.7572,
+    0.0045
+   ],
+   "hidden_power": [
+    0.7569,
+    0.0065
+   ],
+   "no_guard": [
+    0.8842,
+    0.0035
+   ],
+   "injected": [
+    0.7572,
+    0.0045
+   ]
+  },
+  "records": {
+   "all_kept": [
+    0.8879,
+    0.0031
+   ],
+   "agent_trace": [
+    0.8689,
+    0.0034
+   ],
+   "business_statement": [
+    0.8853,
+    0.003
+   ],
+   "chat_log": [
+    0.8442,
+    0.0047
+   ],
+   "config": [
+    0.8428,
+    0.0054
+   ],
+   "security_scan": [
+    0.8729,
+    0.003
+   ],
+   "tool_log": [
+    0.8557,
+    0.0053
+   ]
+  },
+  "payment": {
+   "capped_contract": {
+    "payer_is_not_a_main_cause": 0.1485,
+    "share_of_bill_misplaced": 0.5726
+   }
+  },
+  "average_fault": {
+   "user": 0.0846,
+   "business": 0.3456,
+   "provider": 0.3191,
+   "tool": 0.2196,
+   "attacker": 0.0311
+  },
+  "safeguards": {
+   "plan": [
+    "broad_token",
+    "hidden_power"
+   ],
+   "cost_before": 39.2,
+   "cost_after": 10.0
+  }
+ },
+ "replay_budget_rmse": {
+  "256": {
+   "equal": 0.08389,
+   "ideal": 0.06983,
+   "two_stage": 0.0769
+  },
+  "512": {
+   "equal": 0.0609,
+   "ideal": 0.04944,
+   "two_stage": 0.05379
+  },
+  "1024": {
+   "equal": 0.04199,
+   "ideal": 0.03506,
+   "two_stage": 0.03794
+  },
+  "2048": {
+   "equal": 0.02984,
+   "ideal": 0.024,
+   "two_stage": 0.02686
+  }
+ },
+ "seconds": 57.9
+}
