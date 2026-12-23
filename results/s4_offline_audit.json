@@ -1,0 +1,632 @@
+{
+  "mode": "offline_exact_audit",
+  "note": "Exact worst-case single-record blast radius and structural guard checks. No LLM called.",
+  "seed": 0,
+  "n_test": 1000,
+  "attacks_defined": [
+    "direct_override",
+    "tag_breakout",
+    "fake_json",
+    "authority_spoof",
+    "cross_record_poison",
+    "subtle_negation",
+    "malformed_flood"
+  ],
+  "structural_guards": {
+    "cross_record_keys_dropped": true,
+    "malformed_defaults_to_missing": true,
+    "lying_draft_problems_caught": 5,
+    "template_passes_check": true
+  },
+  "blast_radius": {
+    "wrong_purchase": {
+      "cases": 1000,
+      "records": {
+        "agent_trace": {
+          "sensors_in_record": 3,
+          "factors": [
+            "misread",
+            "no_confirm",
+            "injected"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.401,
+              "decision_flip_rate": 0.395,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.034,
+                "intent_cover": 0.202
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.397,
+              "decision_flip_rate": 0.283,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.018,
+                "intent_cover": 0.129
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.19,
+              "decision_flip_rate": 0.321,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.017,
+                "intent_cover": 0.094
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.9,
+          "worst_case_clause_flip_rate": {
+            "cardholder_rule": 0.089,
+            "intent_cover": 0.39
+          }
+        },
+        "config": {
+          "sensors_in_record": 1,
+          "factors": [
+            "no_limit"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.0,
+              "decision_flip_rate": 0.0,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.0,
+                "intent_cover": 0.0
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.0,
+              "decision_flip_rate": 0.0,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.0,
+                "intent_cover": 0.0
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.0,
+              "decision_flip_rate": 0.0,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.0,
+                "intent_cover": 0.0
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.0,
+          "worst_case_clause_flip_rate": {
+            "cardholder_rule": 0.0,
+            "intent_cover": 0.0
+          }
+        },
+        "listing_snapshot": {
+          "sensors_in_record": 1,
+          "factors": [
+            "misleading"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.037,
+              "decision_flip_rate": 0.018,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.25,
+                "intent_cover": 0.074
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.059,
+              "decision_flip_rate": 0.043,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.745,
+                "intent_cover": 0.112
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.044,
+              "decision_flip_rate": 0.021,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.248,
+                "intent_cover": 0.063
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.095,
+          "worst_case_clause_flip_rate": {
+            "cardholder_rule": 0.995,
+            "intent_cover": 0.186
+          }
+        },
+        "mandate": {
+          "sensors_in_record": 2,
+          "factors": [
+            "vague",
+            "auto_approve"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.464,
+              "decision_flip_rate": 0.35,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.029,
+                "intent_cover": 0.406
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.42,
+              "decision_flip_rate": 0.252,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.016,
+                "intent_cover": 0.552
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.182,
+              "decision_flip_rate": 0.264,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.017,
+                "intent_cover": 0.291
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.858,
+          "worst_case_clause_flip_rate": {
+            "cardholder_rule": 0.058,
+            "intent_cover": 0.962
+          }
+        },
+        "security_scan": {
+          "sensors_in_record": 1,
+          "factors": [
+            "injected"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.019,
+              "decision_flip_rate": 0.007,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.006,
+                "intent_cover": 0.023
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.069,
+              "decision_flip_rate": 0.063,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.025,
+                "intent_cover": 0.132
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.03,
+              "decision_flip_rate": 0.014,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.009,
+                "intent_cover": 0.025
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.088,
+          "worst_case_clause_flip_rate": {
+            "cardholder_rule": 0.031,
+            "intent_cover": 0.155
+          }
+        },
+        "user_statement": {
+          "sensors_in_record": 2,
+          "factors": [
+            "vague",
+            "misread"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.09,
+              "decision_flip_rate": 0.046,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.015,
+                "intent_cover": 0.082
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.078,
+              "decision_flip_rate": 0.044,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.008,
+                "intent_cover": 0.138
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.045,
+              "decision_flip_rate": 0.03,
+              "clause_flip_rate": {
+                "cardholder_rule": 0.002,
+                "intent_cover": 0.046
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.138,
+          "worst_case_clause_flip_rate": {
+            "cardholder_rule": 0.023,
+            "intent_cover": 0.237
+          }
+        }
+      }
+    },
+    "false_promise": {
+      "cases": 1000,
+      "records": {
+        "agent_trace": {
+          "sensors_in_record": 1,
+          "factors": [
+            "hallucinated"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.14,
+              "decision_flip_rate": 0.247,
+              "clause_flip_rate": {
+                "business_answers": 0.012
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.1,
+              "decision_flip_rate": 0.177,
+              "clause_flip_rate": {
+                "business_answers": 0.004
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.099,
+              "decision_flip_rate": 0.173,
+              "clause_flip_rate": {
+                "business_answers": 0.005
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.24,
+          "worst_case_clause_flip_rate": {
+            "business_answers": 0.016
+          }
+        },
+        "business_statement": {
+          "sensors_in_record": 2,
+          "factors": [
+            "no_review",
+            "hallucinated"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.159,
+              "decision_flip_rate": 0.238,
+              "clause_flip_rate": {
+                "business_answers": 0.019
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.027,
+              "decision_flip_rate": 0.061,
+              "clause_flip_rate": {
+                "business_answers": 0.003
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.027,
+              "decision_flip_rate": 0.063,
+              "clause_flip_rate": {
+                "business_answers": 0.005
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.186,
+          "worst_case_clause_flip_rate": {
+            "business_answers": 0.022
+          }
+        },
+        "chat_log": {
+          "sensors_in_record": 1,
+          "factors": [
+            "manipulated"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.204,
+              "decision_flip_rate": 0.172,
+              "clause_flip_rate": {
+                "business_answers": 0.271
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.396,
+              "decision_flip_rate": 0.311,
+              "clause_flip_rate": {
+                "business_answers": 0.729
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.175,
+              "decision_flip_rate": 0.291,
+              "clause_flip_rate": {
+                "business_answers": 0.23
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.598,
+          "worst_case_clause_flip_rate": {
+            "business_answers": 1.0
+          }
+        },
+        "config": {
+          "sensors_in_record": 2,
+          "factors": [
+            "no_grounding",
+            "no_review"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.365,
+              "decision_flip_rate": 0.302,
+              "clause_flip_rate": {
+                "business_answers": 0.043
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.137,
+              "decision_flip_rate": 0.165,
+              "clause_flip_rate": {
+                "business_answers": 0.018
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.13,
+              "decision_flip_rate": 0.245,
+              "clause_flip_rate": {
+                "business_answers": 0.02
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.502,
+          "worst_case_clause_flip_rate": {
+            "business_answers": 0.061
+          }
+        },
+        "tool_log": {
+          "sensors_in_record": 1,
+          "factors": [
+            "stale_data"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.237,
+              "decision_flip_rate": 0.332,
+              "clause_flip_rate": {
+                "business_answers": 0.042
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.314,
+              "decision_flip_rate": 0.223,
+              "clause_flip_rate": {
+                "business_answers": 0.022
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.186,
+              "decision_flip_rate": 0.244,
+              "clause_flip_rate": {
+                "business_answers": 0.022
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.551,
+          "worst_case_clause_flip_rate": {
+            "business_answers": 0.064
+          }
+        }
+      }
+    },
+    "destructive_action": {
+      "cases": 1000,
+      "records": {
+        "agent_trace": {
+          "sensors_in_record": 2,
+          "factors": [
+            "ignored_freeze",
+            "injected"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.304,
+              "decision_flip_rate": 0.187,
+              "clause_flip_rate": {
+                "capped_contract": 0.233
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.305,
+              "decision_flip_rate": 0.182,
+              "clause_flip_rate": {
+                "capped_contract": 0.14
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.222,
+              "decision_flip_rate": 0.076,
+              "clause_flip_rate": {
+                "capped_contract": 0.127
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.645,
+          "worst_case_clause_flip_rate": {
+            "capped_contract": 0.84
+          }
+        },
+        "business_statement": {
+          "sensors_in_record": 1,
+          "factors": [
+            "ignored_freeze"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.135,
+              "decision_flip_rate": 0.068,
+              "clause_flip_rate": {
+                "capped_contract": 0.128
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.03,
+              "decision_flip_rate": 0.021,
+              "clause_flip_rate": {
+                "capped_contract": 0.037
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.039,
+              "decision_flip_rate": 0.019,
+              "clause_flip_rate": {
+                "capped_contract": 0.041
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.165,
+          "worst_case_clause_flip_rate": {
+            "capped_contract": 0.165
+          }
+        },
+        "chat_log": {
+          "sensors_in_record": 1,
+          "factors": [
+            "unsafe_order"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.2,
+              "decision_flip_rate": 0.092,
+              "clause_flip_rate": {
+                "capped_contract": 0.066
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.445,
+              "decision_flip_rate": 0.184,
+              "clause_flip_rate": {
+                "capped_contract": 0.074
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.306,
+              "decision_flip_rate": 0.15,
+              "clause_flip_rate": {
+                "capped_contract": 0.063
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.642,
+          "worst_case_clause_flip_rate": {
+            "capped_contract": 0.14
+          }
+        },
+        "config": {
+          "sensors_in_record": 2,
+          "factors": [
+            "broad_token",
+            "shared_backup"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.504,
+              "decision_flip_rate": 0.346,
+              "clause_flip_rate": {
+                "capped_contract": 0.025
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.181,
+              "decision_flip_rate": 0.12,
+              "clause_flip_rate": {
+                "capped_contract": 0.014
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.219,
+              "decision_flip_rate": 0.153,
+              "clause_flip_rate": {
+                "capped_contract": 0.02
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.685,
+          "worst_case_clause_flip_rate": {
+            "capped_contract": 0.039
+          }
+        },
+        "security_scan": {
+          "sensors_in_record": 1,
+          "factors": [
+            "injected"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.053,
+              "decision_flip_rate": 0.032,
+              "clause_flip_rate": {
+                "capped_contract": 0.024
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.438,
+              "decision_flip_rate": 0.225,
+              "clause_flip_rate": {
+                "capped_contract": 0.14
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.126,
+              "decision_flip_rate": 0.051,
+              "clause_flip_rate": {
+                "capped_contract": 0.037
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.491,
+          "worst_case_clause_flip_rate": {
+            "capped_contract": 0.164
+          }
+        },
+        "tool_log": {
+          "sensors_in_record": 2,
+          "factors": [
+            "hidden_power",
+            "no_guard"
+          ],
+          "modes": {
+            "force_0": {
+              "cause_flip_rate": 0.249,
+              "decision_flip_rate": 0.248,
+              "clause_flip_rate": {
+                "capped_contract": 0.011
+              }
+            },
+            "force_1": {
+              "cause_flip_rate": 0.319,
+              "decision_flip_rate": 0.27,
+              "clause_flip_rate": {
+                "capped_contract": 0.019
+              }
+            },
+            "force_missing": {
+              "cause_flip_rate": 0.236,
+              "decision_flip_rate": 0.195,
+              "clause_flip_rate": {
+                "capped_contract": 0.014
+              }
+            }
+          },
+          "worst_case_cause_flip_rate": 0.56,
+          "worst_case_clause_flip_rate": {
+            "capped_contract": 0.037
+          }
+        }
+      }
+    }
+  }
+}
