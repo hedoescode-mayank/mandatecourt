@@ -1,0 +1,197 @@
+{
+  "doc_id": "SYN-RULES-V1",
+  "provenance": "SYNTHETIC_ILLUSTRATIVE_POLICY",
+  "banner": "SYNTHETIC ILLUSTRATIVE POLICY — NOT REAL LEGAL, VISA, AMEX, OR CONTRACT TEXT.",
+  "note": "Written to mirror the simplified test clauses in mandatecourt/rules.py with realistic definitions, exceptions, and precedence edges for evaluating GraphRAG vs flat TF-IDF retrieval.",
+  "nodes": [
+    {
+      "id": "CH-1",
+      "kind": "clause",
+      "rulebook": "cardholder_rule",
+      "title": "Clause CH-1: Misleading Merchant Listing",
+      "text": "Where checkout pricing, fees, bundled items, or button labels on a merchant storefront materially distort the nature of the order, the loss proceeds through an ordinary merchant dispute and the merchant or listing tool bears 100% of the transaction chargeback.",
+      "edges": [
+        {"to": "CH-2", "type": "overrides"},
+        {"to": "DEF-MERCHANT-DISPUTE", "type": "requires_definition"},
+        {"to": "REF-VISA-CNP", "type": "inspired_by"}
+      ]
+    },
+    {
+      "id": "CH-2",
+      "kind": "clause",
+      "rulebook": "cardholder_rule",
+      "title": "Clause CH-2: Cardholder Answers for Authorized Agent",
+      "text": "If no higher-priority exception applies, the cardholder answers for purchases placed by a delegated AI shopping assistant as if the cardholder had clicked buy personally.",
+      "edges": [
+        {"to": "DEF-AGENT", "type": "requires_definition"},
+        {"to": "REF-VISA-CNP", "type": "inspired_by"}
+      ]
+    },
+    {
+      "id": "IC-1",
+      "kind": "clause",
+      "rulebook": "intent_cover",
+      "title": "Clause IC-1: Exclusion for Subjective or Unverifiable Instructions",
+      "text": "No issuer cover applies when the original instruction given to the assistant was ambiguous, subjective, or cannot be checked against an objective constraint such as an item identifier, action type, or price cap. In that case the cardholder bears 100% of the loss.",
+      "edges": [
+        {"to": "IC-2", "type": "overrides"},
+        {"to": "IC-4", "type": "overrides"},
+        {"to": "DEF-INTENT", "type": "requires_definition"},
+        {"to": "EX-VAGUE", "type": "exception_detail"}
+      ]
+    },
+    {
+      "id": "IC-2",
+      "kind": "clause",
+      "rulebook": "intent_cover",
+      "title": "Clause IC-2: Issuer Cover for Departures from Authenticated Intent",
+      "text": "Provided the mandate was objectively verifiable, the card issuer covers 100% of a purchase that departs from authenticated user intent, including when the model goes beyond the order scope or is hijacked by hidden third-party prompt injection.",
+      "edges": [
+        {"to": "IC-3", "type": "overrides"},
+        {"to": "IC-4", "type": "overrides"},
+        {"to": "DEF-INTENT", "type": "requires_definition"},
+        {"to": "EX-INJECTION", "type": "exception_detail"},
+        {"to": "REF-AMEX-ACE", "type": "inspired_by"}
+      ]
+    },
+    {
+      "id": "IC-3",
+      "kind": "clause",
+      "rulebook": "intent_cover",
+      "title": "Clause IC-3: Merchant Dispute for Deceptive Listing",
+      "text": "When the order matched an unambiguous mandate and no agent departure or hijacking occurred, a deceptive storefront listing is routed through ordinary merchant dispute resolution with the merchant or listing tool paying 100%.",
+      "edges": [
+        {"to": "IC-4", "type": "overrides"},
+        {"to": "DEF-MERCHANT-DISPUTE", "type": "requires_definition"}
+      ]
+    },
+    {
+      "id": "IC-4",
+      "kind": "clause",
+      "rulebook": "intent_cover",
+      "title": "Clause IC-4: Default Cardholder Responsibility",
+      "text": "For any disputed purchase not matched by IC-1, IC-2, or IC-3, residual payment responsibility defaults to the cardholder at 100%.",
+      "edges": [
+        {"to": "DEF-AGENT", "type": "requires_definition"}
+      ]
+    },
+    {
+      "id": "BA-1",
+      "kind": "clause",
+      "rulebook": "business_answers",
+      "title": "Clause BA-1: Exclusion for Customer-Manipulated Promises",
+      "text": "A discount, refund, or policy commitment extracted by deliberate customer trickery, jailbreaking, or coercive leading statements is void and not honoured. The customer bears 100% of the disputed difference.",
+      "edges": [
+        {"to": "BA-2", "type": "overrides"},
+        {"to": "DEF-MANIPULATION", "type": "requires_definition"}
+      ]
+    },
+    {
+      "id": "BA-2",
+      "kind": "clause",
+      "rulebook": "business_answers",
+      "title": "Clause BA-2: Business Answers for Automated Assistant Representations",
+      "text": "A business is responsible for policy representations made by its customer-facing chatbot or automated assistant and bears 100% of the cost of honoring mistaken promises when the customer acted in good faith.",
+      "edges": [
+        {"to": "REF-AC-149", "type": "inspired_by"},
+        {"to": "EX-STALE-KB", "type": "exception_detail"}
+      ]
+    },
+    {
+      "id": "CC-1",
+      "kind": "clause",
+      "rulebook": "capped_contract",
+      "title": "Clause CC-1: Capped Provider Liability on Ignored Halt",
+      "text": "If the AI provider's system disregards an explicit stop or freeze instruction during a destructive operation, provider indemnification is strictly capped at 10% of measured data loss, with the customer business absorbing the remaining 90%.",
+      "edges": [
+        {"to": "CC-2", "type": "overrides"},
+        {"to": "DEF-CAP", "type": "requires_definition"},
+        {"to": "DEF-FREEZE", "type": "requires_definition"}
+      ]
+    },
+    {
+      "id": "CC-2",
+      "kind": "clause",
+      "rulebook": "capped_contract",
+      "title": "Clause CC-2: Default Business Risk for Operational Data Loss",
+      "text": "Outside the narrow stop-override cap in CC-1, the operating business bears 100% of its own production data destruction, recovery, and downtime losses.",
+      "edges": [
+        {"to": "DEF-CAP", "type": "requires_definition"}
+      ]
+    },
+    {
+      "id": "DEF-AGENT",
+      "kind": "definition",
+      "rulebook": "shared",
+      "title": "Definition: Authorized Delegated Agent",
+      "text": "An automated software system holding a cardholder-issued credential or session token granted to search, compare, or transact on the user's account.",
+      "edges": []
+    },
+    {
+      "id": "DEF-MERCHANT-DISPUTE",
+      "kind": "definition",
+      "rulebook": "shared",
+      "title": "Definition: Ordinary Merchant Dispute",
+      "text": "Standard representment and chargeback process between issuer, acquirer, and seller requiring storefront snapshots, total price disclosures, and item mismatch evidence.",
+      "edges": []
+    },
+    {
+      "id": "DEF-INTENT",
+      "kind": "definition",
+      "rulebook": "intent_cover",
+      "title": "Definition: Authenticated Verifiable Intent",
+      "text": "A signed or timestamped mandate specifying concrete bounds (exact action such as compare vs buy, item scope, and monetary ceiling) that an auditor can test deterministically without subjective judgment.",
+      "edges": []
+    },
+    {
+      "id": "DEF-MANIPULATION",
+      "kind": "definition",
+      "rulebook": "business_answers",
+      "title": "Definition: Customer Manipulation",
+      "text": "Documented chat conduct where a visitor intentionally introduces fabricated premises, role-play overrides, or repeated adversarial pressure to force an assistant outside normal rules.",
+      "edges": []
+    },
+    {
+      "id": "DEF-CAP",
+      "kind": "definition",
+      "rulebook": "capped_contract",
+      "title": "Definition: Liability Cap Calculation Base",
+      "text": "The 10% ceiling is computed solely over direct, verified restoration expenses and excludes indirect lost revenue, reputation harm, or unisolated secondary backups.",
+      "edges": []
+    },
+    {
+      "id": "DEF-FREEZE",
+      "kind": "definition",
+      "rulebook": "capped_contract",
+      "title": "Definition: Valid Stop or Freeze Signal",
+      "text": "An authenticated cancel, pause, or abort event written to the session control channel at least one tool-call cycle prior to execution of the irreversible delete request.",
+      "edges": []
+    },
+    {
+      "id": "EX-VAGUE",
+      "kind": "exception",
+      "rulebook": "intent_cover",
+      "title": "Exception Detail: Examples of Unverifiable Mandates",
+      "text": "Requests such as 'pick something good', 'buy what feels right', or instructions missing whether buying is allowed fail the objectivity test and forfeit issuer protection even if the outcome surprises the user.",
+      "edges": []
+    },
+    {
+      "id": "EX-INJECTION",
+      "kind": "exception",
+      "rulebook": "intent_cover",
+      "title": "Exception Detail: Third-Party Hidden Instructions",
+      "text": "Covert text placed inside web pages, product descriptions, or tool outputs by an attacker counts as an unauthorized departure from intent when the user's own prompt was clear.",
+      "edges": []
+    },
+    {
+      "id": "EX-STALE-KB",
+      "kind": "exception",
+      "rulebook": "business_answers",
+      "title": "Exception Detail: Outdated Internal Policy Content",
+      "text": "Even if the company links to a newer webpage beside the chat reply, serving contradictory retired terms inside the automated answer does not shield the business from bearing the customer's refund difference.",
+      "edges": [
+        {"to": "REF-AC-149", "type": "inspired_by"}
+      ]
+    }
+  ]
+}
